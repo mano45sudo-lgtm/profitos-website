@@ -1060,3 +1060,4 @@ html.intro-lock:not(.it-landed) .nav .logo{opacity:0}
 .lg-card.grain::after{opacity:.3}
 .lg-card{background:var(--forest);box-shadow:0 24px 60px -30px rgba(4,30,22,.55)}
 .lg-card>*{position:relative}
+.lg-docs a:not([aria-current]):hover{background:rgba(20,23,20,.05)}

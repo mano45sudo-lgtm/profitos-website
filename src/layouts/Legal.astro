@@ -15,7 +15,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     <p class="lede">{lede}</p>
     <p class="lg-meta">Last updated 13 November 2026 · ZhennAI India Private Limited</p>
     <nav class="lg-docs" aria-label="Legal documents">
-      {docs.map(([k, label, href]) => <a href={href} aria-current={k === doc ? 'page' : undefined}>{label}</a>)}
+      {docs.map(([k, label, href]) => <a href={href} aria-current={k === doc ? 'page' : undefined}><span style={'view-transition-name:lg-t-' + k}>{label}</span></a>)}
     </nav>
   </div></section>
 
@@ -53,11 +53,17 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .nav { view-transition-name: lg-nav; }
   footer { view-transition-name: lg-foot; }
   .lg-docs { view-transition-name: lg-docs; }
+  /* the pill: only its shape moves. The labels are captured on their own (lg-t-*), so no text is stretched;
+     the moving group is painted as a real rounded rectangle, so its corners stay crisp while it resizes */
   .lg-docs a[aria-current] { view-transition-name: lg-pill; }
+  ::view-transition-group(lg-pill) { background: #0e382f; border-radius: 10px; animation-duration: .45s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  ::view-transition-old(lg-pill), ::view-transition-new(lg-pill) { animation: none; opacity: 0; }
+  ::view-transition-group(lg-t-terms), ::view-transition-group(lg-t-privacy), ::view-transition-group(lg-t-refunds) { animation-duration: .45s; }
+  ::view-transition-old(lg-t-terms), ::view-transition-old(lg-t-privacy), ::view-transition-old(lg-t-refunds) { animation: .3s cubic-bezier(.65,0,.35,1) both lg-fade-out; }
+  ::view-transition-new(lg-t-terms), ::view-transition-new(lg-t-privacy), ::view-transition-new(lg-t-refunds) { animation: .3s cubic-bezier(.65,0,.35,1) .1s both lg-fade-in; }
   .lg-top h1 { view-transition-name: lg-title; }
   .lg-top .lede, .lg-meta { view-transition-name: none; }
   .lg-body { view-transition-name: lg-body; }
-  ::view-transition-group(lg-pill) { animation-duration: .5s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
   ::view-transition-group(lg-title), ::view-transition-group(lg-body) { animation-duration: .5s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
   ::view-transition-old(lg-title), ::view-transition-old(lg-body) { animation: .18s cubic-bezier(.4,0,1,1) both lg-out; }
   ::view-transition-new(lg-title), ::view-transition-new(lg-body) { animation: .5s cubic-bezier(.22,1,.36,1) .12s both lg-in; }
