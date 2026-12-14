@@ -1,0 +1,82 @@
+---
+// Shared layout for the legal pages: title block, a switcher between the three documents,
+// a sticky "on this page" index beside the text, and the company contact card at the end.
+import Base from './Base.astro';
+interface Section { t: string; html: string }
+interface Props { title: string; description: string; doc: 'terms' | 'privacy' | 'refunds'; h: string; acc: string; lede: string; sections: Section[] }
+const { title, description, doc, h, acc, lede, sections } = Astro.props;
+const docs = [['terms', 'Terms', '/terms/'], ['privacy', 'Privacy', '/privacy/'], ['refunds', 'Cancellations & refunds', '/refunds/']];
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<Base title={title} description={description} intro={false}>
+  <section class="band lg-top"><div class="wrap">
+    <span class="tag">[ Legal ]</span>
+    <h1>{h} <span class="acc">{acc}</span></h1>
+    <p class="lede">{lede}</p>
+    <p class="lg-meta">Last updated 13 November 2026 · ZhennAI India Private Limited</p>
+    <nav class="lg-docs" aria-label="Legal documents">
+      {docs.map(([k, label, href]) => <a href={href} aria-current={k === doc ? 'page' : undefined}>{label}</a>)}
+    </nav>
+  </div></section>
+
+  <section class="band lg-body"><div class="wrap lg-grid">
+    <aside class="lg-toc" aria-label="On this page">
+      <span class="h4">On this page</span>
+      <ol>{sections.map((s, i) => <li><a href={'#' + slug(s.t)}><i>{String(i + 1).padStart(2, '0')}</i>{s.t}</a></li>)}</ol>
+    </aside>
+    <article class="lg-doc">
+      {sections.map((s, i) => (
+        <section class="lg-sec" id={slug(s.t)}>
+          <h2><i>{String(i + 1).padStart(2, '0')}</i>{s.t}</h2>
+          <Fragment set:html={s.html} />
+        </section>
+      ))}
+      <div class="lg-card grain">
+        <div>
+          <span class="h4">ZhennAI India Private Limited</span>
+          <p>136, Arcot Road, 3rd Floor, Shyamala Tower, Saligramam<br />Chennai, Tamil Nadu 600093, India</p>
+          <p class="lg-gst">GSTIN 33AACCZ8084E1Z6</p>
+        </div>
+        <div class="lg-card-cta">
+          <a class="btn pri" href="mailto:sales@profitos.si">sales@profitos.si</a>
+          <a class="lg-tel" href="tel:+919840233616">+91 98402 33616</a>
+        </div>
+      </div>
+    </article>
+  </div></section>
+</Base>
+
+<style is:global>
+  /* switching between the legal pages: the browser morphs one page into the next.
+     The bar and footer stay put, the active pill slides to its new tab, the title and text glide in. */
+  @view-transition { navigation: auto; }
+  .nav { view-transition-name: lg-nav; }
+  footer { view-transition-name: lg-foot; }
+  .lg-docs { view-transition-name: lg-docs; }
+  .lg-docs a[aria-current] { view-transition-name: lg-pill; }
+  .lg-top h1 { view-transition-name: lg-title; }
+  .lg-top .lede, .lg-meta { view-transition-name: none; }
+  .lg-body { view-transition-name: lg-body; }
+  ::view-transition-group(lg-pill) { animation-duration: .5s; animation-timing-function: cubic-bezier(.65,0,.35,1); }
+  ::view-transition-group(lg-title), ::view-transition-group(lg-body) { animation-duration: .5s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+  ::view-transition-old(lg-title), ::view-transition-old(lg-body) { animation: .18s cubic-bezier(.4,0,1,1) both lg-out; }
+  ::view-transition-new(lg-title), ::view-transition-new(lg-body) { animation: .5s cubic-bezier(.22,1,.36,1) .12s both lg-in; }
+  ::view-transition-old(root) { animation: .25s ease both lg-fade-out; }
+  ::view-transition-new(root) { animation: .4s ease both lg-fade-in; }
+  @keyframes lg-out { to { opacity: 0; transform: translateY(-6px); } }
+  @keyframes lg-in { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes lg-fade-out { to { opacity: 0; } }
+  @keyframes lg-fade-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+</style>
+
+<script>
+  // highlight the section being read in the index
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.lg-toc a')].map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.remove('on'));
+    links.get(e.target.id)?.classList.add('on');
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.lg-sec').forEach((s) => io.observe(s));
+</script>

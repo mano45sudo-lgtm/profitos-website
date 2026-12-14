@@ -1,0 +1,13 @@
+---
+import Legal from '../layouts/Legal.astro';
+// Text carried over unchanged from the live Cancellations and Refunds page.
+const sections = [
+  { t: 'Cancelling a plan', html: `<ul><li>You can cancel your plan at any time from Settings → Plan &amp; billing, or by emailing <a href="mailto:sales@profitos.si">sales@profitos.si</a> from the workspace owner's email address.</li><li>Cancelling stops the next renewal. Your plan keeps working until the end of the period you have already paid for. There is no charge after that.</li><li>Moving to a smaller plan takes effect at the next renewal.</li></ul>` },
+  { t: 'Refunds', html: `<ul><li>Plan payments (every three months or yearly) are for the full period and are not refunded for the unused part of a period once the period has started.</li><li>Credits (call analysis and AI call wallets) are not refundable. Unused credits stay in your account and carry forward while your account is active.</li><li>Add-ons (extra seats, lead packs, phone numbers) are charged for the rest of the current period and are not refunded once added.</li><li>Payments made by mistake, such as a duplicate payment, a charge for the wrong amount, or money taken when the payment failed, are refunded in full.</li><li>If we cannot provide a paid feature because of a fault on our side that we cannot fix, we will refund the unused part of that period.</li></ul>` },
+  { t: 'How to ask for a refund', html: `<p>Email <a href="mailto:sales@profitos.si">sales@profitos.si</a> within 30 days of the payment, with your workspace name, the payment ID from your receipt, and the reason. We reply within 2 working days.</p>` },
+  { t: 'When you get the money', html: `<p>Approved refunds are made to the original payment method through Razorpay within 5 to 7 working days. Your bank may take a few more days to show it. GST is refunded with the payment it was charged on, and a credit note is issued.</p>` },
+];
+---
+<Legal title="Cancellations and Refunds | ProfitOS" description="How cancellations and refunds work for ProfitOS plans and purchases." doc="refunds" h="Cancellations and" acc="refunds."
+  lede="This policy explains how cancellations and refunds work for ProfitOS plans and purchases made through profitos.si and app.profitos.si. It forms part of our Terms and Conditions."
+  sections={sections} />

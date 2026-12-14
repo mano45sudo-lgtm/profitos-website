@@ -1007,3 +1007,56 @@ html.intro-lock:not(.it-landed) .nav .logo{opacity:0}
 .final.band{padding-top:0;padding-bottom:clamp(40px,7vh,72px)}
 .final .wrap{min-height:clamp(480px,72vh,640px)}
 @media(max-width:720px){.final.band{padding-bottom:44px}.final .wrap{min-height:min(112vw,470px)}}
+/* ---------- legal pages (layouts/Legal.astro) ---------- */
+.lg-top{padding-bottom:clamp(28px,4vw,44px)}
+.lg-top h1{max-width:16ch;font-size:clamp(40px,5.6vw,72px)}
+.lg-top .lede{max-width:68ch;font-size:16px;line-height:1.65}
+.lg-meta{margin:18px 0 0;font-size:13px;color:var(--stone);letter-spacing:.01em}
+.lg-docs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:28px;padding:4px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.lg-docs a{padding:9px 16px;border-radius:10px;font-size:14px;font-weight:500;color:var(--stone);text-decoration:none;transition:color .2s,background .2s}
+.lg-docs a:hover{color:var(--ink)}
+.lg-docs a[aria-current]{background:var(--forest);color:#fff}
+.lg-body{padding-top:0}
+.lg-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.lg-toc{position:sticky;top:100px}
+.lg-toc .h4{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);font-weight:600;margin-bottom:14px}
+.lg-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.lg-toc a{display:flex;gap:10px;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.35;color:var(--stone);text-decoration:none;transition:color .2s,border-color .2s}
+.lg-toc a i{font-style:normal;font-variant-numeric:tabular-nums;color:#a3a69f;font-size:12px;padding-top:1px}
+.lg-toc a:hover{color:var(--ink)}
+.lg-toc a.on{color:var(--forest);border-left-color:var(--signal);font-weight:500}
+.lg-toc a.on i{color:var(--signal-ink)}
+.lg-doc{min-width:0;max-width:760px}
+.lg-sec{padding:clamp(26px,3.4vw,36px) 0;border-top:1px solid var(--line);scroll-margin-top:96px}
+.lg-sec:first-child{border-top:0;padding-top:0}
+.lg-sec h2{display:flex;align-items:baseline;gap:14px;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.025em;margin-bottom:14px}
+.lg-sec h2 i{font-style:normal;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--signal-ink);font-variant-numeric:tabular-nums}
+.lg-sec p,.lg-sec li{font-size:16px;line-height:1.7;color:#3d413c}
+.lg-sec p{margin:0}
+.lg-sec ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lg-sec li{position:relative;padding-left:22px}
+.lg-sec li::before{content:"";position:absolute;left:2px;top:.78em;width:8px;height:2px;border-radius:2px;background:var(--signal)}
+.lg-sec b{color:var(--ink);font-weight:600}
+.lg-sec a,.lg-card a.lg-tel{color:var(--signal-ink);text-decoration:underline;text-decoration-color:rgba(22,112,88,.35);text-underline-offset:3px}
+.lg-sec a:hover{text-decoration-color:currentColor}
+.lg-card{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:clamp(28px,4vw,44px);padding:clamp(22px,3vw,32px);border-radius:22px;background:var(--forest);color:#e6f2ea}
+.lg-card .h4{display:block;color:#fff;margin-bottom:10px}
+.lg-card p{margin:0;font-size:14px;line-height:1.6;color:rgba(214,234,223,.78)}
+.lg-card .lg-gst{margin-top:8px;font-size:12px;letter-spacing:.06em;color:rgba(214,234,223,.55)}
+.lg-card-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lg-card .btn.pri{background:var(--lime);color:var(--forest)}
+.lg-card a.lg-tel{color:#fff;text-decoration-color:rgba(255,255,255,.35);font-size:15px}
+@media(max-width:900px){
+  .lg-grid{grid-template-columns:1fr}
+  .lg-toc{display:none}
+}
+@media(max-width:720px){
+  .lg-docs{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .lg-docs a{white-space:nowrap}
+  .lg-sec p,.lg-sec li{font-size:15px}
+}
+/* legal contact card: the brand gradient with grain, like the old closing band */
+.lg-card.grain::before{background:linear-gradient(90deg,rgba(7,33,27,.86) 0%,rgba(7,33,27,.5) 45%,rgba(7,33,27,.08) 80%),url("/feature-gradient.webp") 65% 45%/cover no-repeat,var(--forest);filter:none;transform:none;inset:0}
+.lg-card.grain::after{opacity:.3}
+.lg-card{background:var(--forest);box-shadow:0 24px 60px -30px rgba(4,30,22,.55)}
+.lg-card>*{position:relative}

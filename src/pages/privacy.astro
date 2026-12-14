@@ -1,0 +1,18 @@
+---
+import Legal from '../layouts/Legal.astro';
+// Text carried over unchanged from the live Privacy Policy page.
+const sections = [
+  { t: 'Two kinds of data', html: `<ul><li><b>Your account data:</b> the names, emails and phone numbers of the people in your workspace, billing details and GSTIN, and how you use the Service. For this, we decide how it is used.</li><li><b>Customer Data:</b> the leads, contacts, call recordings, transcripts, WhatsApp messages and files your team puts into ProfitOS. Your business decides why this data is collected and is responsible for it; we process it only on your instructions, to provide the Service.</li></ul>` },
+  { t: 'What we collect', html: `<ul><li>Details you give us: name, email, phone, company name, address and GSTIN.</li><li>Payment records from Razorpay (we never see or store full card or bank details).</li><li>Data you or your team add, upload, record or receive through the Service.</li><li>Technical data: IP address, browser, device, and logs of how the Service is used, to keep it secure and working.</li></ul>` },
+  { t: 'How we use it', html: `<ul><li>To run the Service: store your data, place and record calls, read calls with AI, send messages, and run your flows.</li><li>To bill you and send invoices, receipts and service emails.</li><li>To give support, keep the Service secure, prevent misuse, and meet legal duties.</li><li>To improve ProfitOS. We do not sell personal data, and we do not use your Customer Data to train AI models for anyone else.</li></ul>` },
+  { t: 'Who helps us', html: `<p>We use trusted service providers who process data for us under contract, only to provide the Service. These include cloud hosting, AI services that transcribe and read calls (such as Google Gemini and Soniox), voice AI platforms for AI agents, telephony and WhatsApp providers you connect (such as Plivo, Exotel, WATI or Meta), Razorpay for payments, and accounting and email services. Some of them may process data outside India, with protections required by law.</p>` },
+  { t: 'How long we keep it', html: `<p>We keep data while your account is active and as your plan's settings say. After your account ends, we delete Customer Data within 30 days of an export window, except records the law requires us to keep, such as invoices.</p>` },
+  { t: 'Security', html: `<p>Data is sent over encrypted connections, and passwords and access keys are stored encrypted. Access inside our team is limited to those who need it, and is logged.</p>` },
+  { t: 'Your rights', html: `<p>You can ask to see, correct or delete your personal data, or withdraw consent, by emailing us. If you are a lead or contact of one of our customers, please contact that business first; we will help them respond.</p>` },
+  { t: 'Grievance officer', html: `<p>For any privacy question or complaint, write to our grievance officer at <a href="mailto:sales@profitos.si">sales@profitos.si</a> or at the address below. We reply within 30 days.</p>` },
+  { t: 'Changes', html: `<p>We may update this policy. If a change matters, we will tell you by email or in the app.</p>` },
+];
+---
+<Legal title="Privacy Policy | ProfitOS" description="What personal data ProfitOS collects, why, and how it is protected." doc="privacy" h="Privacy" acc="policy."
+  lede="ZhennAI India Private Limited (“we”) runs ProfitOS. This policy explains what personal data we collect, why, and how we protect it, in line with the Digital Personal Data Protection Act, 2023 and other laws of India."
+  sections={sections} />

@@ -4,8 +4,8 @@ import LogoSprite from '../components/LogoSprite.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; intro?: boolean }
+const { title, description, intro = true } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -16,12 +16,12 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <script is:inline>(function(){var h=document.documentElement;try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('pi')||matchMedia('(prefers-reduced-motion: reduce)').matches)){h.classList.add('no-intro');return}}catch(e){}h.classList.add('intro-lock');try{history.scrollRestoration='manual'}catch(e){}})()</script>
+    {intro ? <script is:inline>(function(){var h=document.documentElement;try{if(location.search.indexOf('intro')<0&&(sessionStorage.getItem('pi')||matchMedia('(prefers-reduced-motion: reduce)').matches)){h.classList.add('no-intro');return}}catch(e){}h.classList.add('intro-lock');try{history.scrollRestoration='manual'}catch(e){}})()</script> : <script is:inline>document.documentElement.classList.add('no-intro')</script>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <LogoSprite />
-    <Intro />
+    {intro && <Intro />}
     <Header />
     <main id="top"><slot /></main>
     <Footer />

@@ -1,9 +1,13 @@
+---
+// on the home page section links stay in-page; on other pages they lead back to the home page
+const p = Astro.url.pathname === '/' ? '' : '/';
+---
 <footer class="band"><div class="wrap">
 <div class="fgrid">
-<div><a class="logo" href="#top"><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></a><p>AI-powered sales intelligence and automation for modern businesses.</p></div>
-<div><h3 class="h4">Explore</h3><a href="#problem">Why ProfitOS</a><a href="#platform">Features</a><a href="#who">Who it's for</a><a href="#journey">How it works</a><a href="#pricing">Pricing</a></div>
+<div><a class="logo" href={p + '#top'}><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></a><p>AI-powered sales intelligence and automation for modern businesses.</p></div>
+<div><h3 class="h4">Explore</h3><a href={p + '#problem'}>Why ProfitOS</a><a href={p + '#platform'}>Features</a><a href={p + '#who'}>Who it's for</a><a href={p + '#journey'}>How it works</a><a href={p + '#pricing'}>Pricing</a></div>
 <div><h3 class="h4">Get in touch</h3><a href="mailto:sales@profitos.si">sales@profitos.si</a><a href="tel:+919840233616">+91 98402 33616</a><a href="https://cal.com/profitos-ai-crm/demo">Contact &amp; demo</a></div>
-<div><h3 class="h4">Legal</h3><a href="https://profitos.si/terms/">Terms</a><a href="https://profitos.si/privacy/">Privacy</a><a href="https://profitos.si/refunds/">Cancellations &amp; refunds</a></div>
+<div><h3 class="h4">Legal</h3><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Cancellations &amp; refunds</a></div>
 </div>
 <div class="legal"><span>© 2026 ProfitOS, a product of TealOrca</span><a href="#top" style="display:inline;padding:0">Back to top ↑</a></div>
 <div class="fmark" aria-hidden="true"><canvas></canvas></div>

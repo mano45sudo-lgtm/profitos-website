@@ -1,6 +1,10 @@
+---
+// on the home page section links stay in-page; on other pages they lead back to the home page
+const p = Astro.url.pathname === '/' ? '' : '/';
+---
 <header class="nav"><div class="wrap">
-<a class="logo" href="#top" aria-label="ProfitOS home"><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></a>
-<nav class="links" id="nav-links" aria-label="Main"><a href="#platform">Features</a><a href="#who">Who it's for</a><a href="#journey">How it works</a><a href="#pricing">Pricing</a></nav>
+<a class="logo" href={p + '#top'} aria-label="ProfitOS home"><svg><use href="#mk"/></svg><span>profit<b>OS</b></span></a>
+<nav class="links" id="nav-links" aria-label="Main"><a href={p + '#platform'}>Features</a><a href={p + '#who'}>Who it's for</a><a href={p + '#journey'}>How it works</a><a href={p + '#pricing'}>Pricing</a></nav>
 <a class="btn pri bk" href="https://cal.com/profitos-ai-crm/demo">Book a demo</a>
 <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i></i><i></i></button>
 </div></header>
